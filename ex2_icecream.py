@@ -1,4 +1,5 @@
 import os
+import numpy as np
 from PySide6.QtWidgets import (
     QApplication,
     QWidget,
@@ -101,13 +102,34 @@ class IceCreamWindow(QWidget):
 
         ax.scatter(self.temperatures, self.revenues, label="Sales Data", s=1, color="#2563EB")
 
+        x_arr = np.array(self.temperatures)
+        y_arr = np.array(self.revenues)
+        m, b = np.polyfit(x_arr, y_arr, 1)
+
+        x_line = np.linspace(x_arr.min(), x_arr.max(), 100)
+        y_line = m * x_line + b
+        ax.plot(x_line, y_line, color="#DC2626", linewidth=2, label="Trendline")
+
+        sign = "+" if b >= 0 else "-"
+        eq_text = f"y = {m:.2f}x {sign} {abs(b):.2f}"
+        ax.text(
+            0.03,
+            0.78,
+            eq_text,
+            transform=ax.transAxes,
+            fontsize=11,
+            fontweight="bold",
+            color="#991B1B",
+            bbox=dict(boxstyle="round,pad=0.4", facecolor="#FEF2F2", edgecolor="#FCA5A5"),
+        )
+
         ax.set_xlabel("Temperature")
         ax.set_ylabel("Revenue")
         ax.set_title("Ice Cream Revenue vs. Temperature")
 
         ax.spines["top"].set_visible(False)
         ax.spines["right"].set_visible(False)
-        ax.legend()
+        ax.legend(loc="upper left")
 
         self.canvas.draw()
 
