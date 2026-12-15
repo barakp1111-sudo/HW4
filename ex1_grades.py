@@ -6,11 +6,13 @@ from PySide6.QtWidgets import (
     QPushButton,
     QSpinBox,
     QTableWidget,
+    QTableWidgetItem,
     QFileDialog,
     QVBoxLayout,
     QHBoxLayout,
     QHeaderView,
 )
+from PySide6.QtCore import Qt
 from About import AboutWindow
 
 
@@ -83,7 +85,48 @@ class GradesWindow(QWidget):
                 self.setStyleSheet(f.read())
 
     def load_file(self):
-        pass
+        file_path, _ = QFileDialog.getOpenFileName(
+            self, "Select Grades File", "", "CSV Files (*.csv);;All Files (*)"
+        )
+        if not file_path:
+            return
+
+        self.selected_file = file_path
+        self.file_lbl.setText(os.path.basename(file_path))
+
+        self.student_ids = []
+        self.original_grades = []
+        self.corrected_grades = []
+
+        with open(self.selected_file, "r") as f:
+            next(f)
+            for line in f:
+                if line.strip():
+                    student_id, grade = line.strip().split(",")
+                    grade_val = int(grade)
+                    self.student_ids.append(student_id)
+                    self.original_grades.append(grade_val)
+                    self.corrected_grades.append(grade_val)
+
+        self.bonus_spin.setValue(0)
+        self.update_table()
+        self.status_lbl.setText(f"Loaded {len(self.student_ids)} students.")
+
+    def update_table(self):
+        self.table.clearContents()
+        self.table.setRowCount(max(50, len(self.student_ids)))
+        for row in range(len(self.student_ids)):
+            id_item = QTableWidgetItem(self.student_ids[row])
+            orig_item = QTableWidgetItem(str(self.original_grades[row]))
+            corr_item = QTableWidgetItem(str(self.corrected_grades[row]))
+
+            id_item.setTextAlignment(Qt.AlignmentFlag.AlignCenter)
+            orig_item.setTextAlignment(Qt.AlignmentFlag.AlignCenter)
+            corr_item.setTextAlignment(Qt.AlignmentFlag.AlignCenter)
+
+            self.table.setItem(row, 0, id_item)
+            self.table.setItem(row, 1, orig_item)
+            self.table.setItem(row, 2, corr_item)
 
     def apply_bonus(self):
         pass
