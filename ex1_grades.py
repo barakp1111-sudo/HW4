@@ -129,7 +129,19 @@ class GradesWindow(QWidget):
             self.table.setItem(row, 2, corr_item)
 
     def apply_bonus(self):
-        pass
+        if len(self.original_grades) == 0:
+            return
+
+        bonus = self.bonus_spin.value()
+        self.corrected_grades = []
+        for orig in self.original_grades:
+            new_grade = orig + bonus
+            if new_grade > 100:
+                new_grade = 100
+            self.corrected_grades.append(new_grade)
+
+        self.update_table()
+        self.status_lbl.setText(f"Applied +{bonus} bonus points (max 100).")
 
     def update_file(self):
         pass
