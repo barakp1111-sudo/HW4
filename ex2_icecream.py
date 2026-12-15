@@ -69,7 +69,28 @@ class IceCreamWindow(QWidget):
                 self.setStyleSheet(f.read())
 
     def load_file(self):
-        pass
+        file_path, _ = QFileDialog.getOpenFileName(
+            self, "Select Ice Cream Data File", "", "CSV Files (*.csv);;All Files (*)"
+        )
+        if not file_path:
+            return
+
+        self.selected_file = file_path
+        self.file_lbl.setText(os.path.basename(file_path))
+
+        self.temperatures = []
+        self.revenues = []
+
+        with open(self.selected_file, "r") as f:
+            next(f)
+            for line in f:
+                if line.strip():
+                    temp, rev = line.strip().split(",")
+                    self.temperatures.append(float(temp))
+                    self.revenues.append(float(rev))
+
+        self.status_lbl.setText(f"Loaded {len(self.temperatures)} data records.")
+        self.plot_data()
 
     def plot_data(self):
         pass
