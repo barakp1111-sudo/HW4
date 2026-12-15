@@ -1,4 +1,6 @@
 import os
+import sys
+import subprocess
 from PySide6.QtWidgets import (
     QApplication,
     QWidget,
@@ -144,7 +146,22 @@ class GradesWindow(QWidget):
         self.status_lbl.setText(f"Applied +{bonus} bonus points (max 100).")
 
     def update_file(self):
-        pass
+        if self.selected_file == "":
+            return
+
+        with open(self.selected_file, "w") as f:
+            f.write("ID,Grade\n")
+            for i in range(len(self.student_ids)):
+                f.write(f"{self.student_ids[i]},{self.corrected_grades[i]}\n")
+
+        self.status_lbl.setText("File updated successfully.")
+
+        if sys.platform == "win32":
+            os.startfile(self.selected_file)
+        elif sys.platform == "darwin":
+            subprocess.run(["open", self.selected_file])
+        else:
+            subprocess.run(["xdg-open", self.selected_file])
 
     def open_about(self):
         self.about_win = AboutWindow()
