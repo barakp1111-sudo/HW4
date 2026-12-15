@@ -71,7 +71,7 @@ class AboutWindow(QWidget):
         github_row = QHBoxLayout()
         github_title = QLabel("GitHub:")
         github_title.setStyleSheet("font-weight: bold; color: #475569; font-size: 14px;")
-        github_val = QLabel('<a href="https://github.com">GitHub Repository</a>')
+        github_val = QLabel('<a href="https://github.com/barakp1111-sudo/HW4">GitHub Repository</a>')
         github_val.setStyleSheet("font-size: 14px;")
         github_val.setOpenExternalLinks(True)
         github_row.addWidget(github_title)
