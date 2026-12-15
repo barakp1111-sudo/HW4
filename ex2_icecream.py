@@ -93,7 +93,23 @@ class IceCreamWindow(QWidget):
         self.plot_data()
 
     def plot_data(self):
-        pass
+        if len(self.temperatures) == 0:
+            return
+
+        self.figure.clear()
+        ax = self.figure.add_subplot(1, 1, 1)
+
+        ax.scatter(self.temperatures, self.revenues, label="Sales Data", s=1, color="#2563EB")
+
+        ax.set_xlabel("Temperature")
+        ax.set_ylabel("Revenue")
+        ax.set_title("Ice Cream Revenue vs. Temperature")
+
+        ax.spines["top"].set_visible(False)
+        ax.spines["right"].set_visible(False)
+        ax.legend()
+
+        self.canvas.draw()
 
     def open_about(self):
         self.about_win = AboutWindow()
