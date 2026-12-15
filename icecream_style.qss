@@ -1,0 +1,43 @@
+QWidget {
+    background-color: #F4F6F9;
+    font-family: "Segoe UI", Arial, sans-serif;
+    font-size: 14px;
+    color: #1E293B;
+}
+
+QLabel#TitleLabel {
+    font-size: 20px;
+    font-weight: bold;
+    color: #0F172A;
+}
+
+QLabel#FileLabel {
+    color: #475569;
+    font-style: italic;
+}
+
+QLabel#StatusLabel {
+    color: #15803D;
+    font-weight: bold;
+}
+
+QPushButton {
+    background-color: #2563EB;
+    color: white;
+    font-weight: bold;
+    padding: 8px 16px;
+    border-radius: 6px;
+    border: none;
+}
+
+QPushButton:hover {
+    background-color: #1D4ED8;
+}
+
+QPushButton#AboutButton {
+    background-color: #64748B;
+}
+
+QPushButton#AboutButton:hover {
+    background-color: #475569;
+}

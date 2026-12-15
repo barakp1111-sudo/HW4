@@ -1,0 +1,86 @@
+import os
+from PySide6.QtWidgets import (
+    QApplication,
+    QWidget,
+    QLabel,
+    QPushButton,
+    QFileDialog,
+    QVBoxLayout,
+    QHBoxLayout,
+)
+from matplotlib.figure import Figure
+from matplotlib.backends.backend_qtagg import (
+    FigureCanvasQTAgg as FigureCanvas,
+    NavigationToolbar2QT as NavigationToolbar,
+)
+from About import AboutWindow
+
+
+class IceCreamWindow(QWidget):
+    def __init__(self):
+        super().__init__()
+        self.temperatures = []
+        self.revenues = []
+        self.selected_file = ""
+        self.initUI()
+
+    def initUI(self):
+        self.setWindowTitle("Ice Cream Sales & Revenue Analysis")
+        self.setMinimumSize(760, 620)
+
+        main_layout = QVBoxLayout()
+
+        top_bar = QHBoxLayout()
+        title_lbl = QLabel("Ice Cream Revenue vs. Temperature")
+        title_lbl.setObjectName("TitleLabel")
+        self.about_btn = QPushButton("About")
+        self.about_btn.setObjectName("AboutButton")
+        self.about_btn.clicked.connect(self.open_about)
+        top_bar.addWidget(title_lbl)
+        top_bar.addStretch()
+        top_bar.addWidget(self.about_btn)
+        main_layout.addLayout(top_bar)
+
+        file_bar = QHBoxLayout()
+        self.load_btn = QPushButton("Load Ice Cream Data")
+        self.load_btn.clicked.connect(self.load_file)
+        self.file_lbl = QLabel("No file selected")
+        self.file_lbl.setObjectName("FileLabel")
+        file_bar.addWidget(self.load_btn)
+        file_bar.addWidget(self.file_lbl)
+        file_bar.addStretch()
+        main_layout.addLayout(file_bar)
+
+        self.figure = Figure(figsize=(7, 5), dpi=100)
+        self.canvas = FigureCanvas(self.figure)
+        self.toolbar = NavigationToolbar(self.canvas, self)
+
+        main_layout.addWidget(self.toolbar)
+        main_layout.addWidget(self.canvas)
+
+        self.status_lbl = QLabel("")
+        self.status_lbl.setObjectName("StatusLabel")
+        main_layout.addWidget(self.status_lbl)
+
+        self.setLayout(main_layout)
+
+        if os.path.exists("icecream_style.qss"):
+            with open("icecream_style.qss", "r") as f:
+                self.setStyleSheet(f.read())
+
+    def load_file(self):
+        pass
+
+    def plot_data(self):
+        pass
+
+    def open_about(self):
+        self.about_win = AboutWindow()
+        self.about_win.show()
+
+
+if __name__ == "__main__":
+    app = QApplication()
+    win = IceCreamWindow()
+    win.show()
+    app.exec()
